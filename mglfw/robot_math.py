@@ -724,7 +724,7 @@ def skew_symmetric(pos_vec):
 def orthogonal_vector(npvec3, toggle_unit=True):
     """
     given a vector np.array([a,b,c]),
-    this function computes an orthogonal wrs using np.array([b-c, -a+c, a-c])
+    this function computes an orthogonal mglfw using np.array([b-c, -a+c, a-c])
     and then make it unit
     :param npvec3: 1x3 nparray
     :return: a 1x3 unit nparray

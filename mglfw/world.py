@@ -1,9 +1,9 @@
 import time
 import glfw
-from wrs import render as rd
-from wrs import camera as cam
-from wrs import robot_math as rm
-import wrs.render as wrd
+from mglfw import render as rd
+from mglfw import camera as cam
+from mglfw import robot_math as rm
+import mglfw.render as wrd
 
 class World:
     def __init__(self,
@@ -129,22 +129,3 @@ class World:
     @position.setter
     def position(self, pos):
         glfw.set_window_pos(self._window, pos[0], pos[1])
-
-
-if __name__ == '__main__':
-    import numpy as np
-    import trimesh as trm
-    import wrs.model as mdl
-    import wrs.geometry as geo
-    import wrs.scene as scn
-    import wrs.constant as const
-
-    mesh = trm.load_mesh("bunnysim.stl")
-    model = mdl.Model(geo.Geometry(verts=mesh.vertices,
-                                   faces=mesh.faces,
-                                   rgbs=const.BasicColor.GREEN))
-    scene = scn.Scene()
-    scene.add(model)
-    base = World()
-    base.set_scene(scene)
-    base.run()

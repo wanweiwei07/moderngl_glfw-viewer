@@ -1,5 +1,5 @@
 import numpy as np
-import constant
+import mglfw.constant as const
 
 class Geometry:
     def __init__(self,
@@ -29,7 +29,7 @@ class Geometry:
 
     def _ensure_rgbs(self, c, n_verts):
         if c is None:
-            return constant.default_rgb
+            return const.BasicColor.DEFAULT
         c = np.asarray(c, dtype=np.float32)
         # single RGBA
         if c.ndim == 1 and c.shape == (3,):
@@ -45,9 +45,9 @@ class Geometry:
 
 
 if __name__ == '__main__':
-    from wrs import loader
+    from mglfw import loader
 
-    verts, faces = loader.load_stl("bunnysim.stl")
+    verts, faces = loader.load_stl("../bunnysim.stl")
     geom = Geometry(verts=verts, faces=faces)
     print("Face normals:", geom.compute_face_normals())
     print("Is point cloud:", geom.is_point_cloud)

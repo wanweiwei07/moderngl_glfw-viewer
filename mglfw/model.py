@@ -1,5 +1,5 @@
 import numpy as np
-import wrs.robot_math as rm
+import mglfw.robot_math as rm
 
 
 class Model:

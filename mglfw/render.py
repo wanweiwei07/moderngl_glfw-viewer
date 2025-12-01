@@ -1,6 +1,6 @@
 import moderngl as mgl
-import wrs.device_buffer as db
-import wrs.shader as sd
+import mglfw.device_buffer as db
+import mglfw.shader as sd
 
 
 class Render:
